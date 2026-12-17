@@ -307,6 +307,10 @@ jre: native
 
 dep_mg:
 	echo '[Amethyst v$(VERSION)] dep_mg - start'
+	cd $(SOURCEDIR)/Natives/external/MobileGlues && \
+		{ grep -Fq 'return dlsym(RTLD_SELF, real_func_name.c_str());' MobileGlues-cpp/glx/lookup.cpp || { echo 'Pinned MobileGlues lacks the Apple RTLD_SELF fix' >&2; exit 1; }; } && \
+		cd MobileGlues-cpp/3rdparty/glslang && \
+		(git apply -R --check ../../../patches/glslang-swizzle-lvalue-guards.patch >/dev/null 2>&1 || git apply ../../../patches/glslang-swizzle-lvalue-guards.patch)
 	mkdir -p $(WORKINGDIR)/mobileglues
 	cd $(WORKINGDIR)/mobileglues && cmake \
 		-DMACOS="1" \

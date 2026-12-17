@@ -18,7 +18,7 @@
             @"debug_logging": @(!CONFIG_RELEASE),
         }.mutableCopy,
         @"video": @{ // Video & Audio
-            @"renderer": @"auto",
+            @"renderer": @ RENDERER_NAME_MTL_ANGLE,
             @"resolution": @(100),
             @"max_framerate": @YES,
             @"performance_hud": @NO,
